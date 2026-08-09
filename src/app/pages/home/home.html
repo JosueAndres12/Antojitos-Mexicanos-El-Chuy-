@@ -1,0 +1,2184 @@
+<section class="hero">
+
+    <!-- ===================================== -->
+    <!-- ENCABEZADO -->
+    <!-- ===================================== -->
+
+    <div class="hero-texto">
+        <img
+        src="/img/logo.png"
+        alt="Antojitos Mexicanos El Chuy"
+        class="logo"
+    >
+
+        <span class="hero-etiqueta">
+            🌮 Sabor casero
+        </span>
+
+        <h1>
+            Antojitos Mexicanos
+        </h1>
+
+        <h2>
+            "EL CHUY"
+        </h2>
+
+        <p>
+            Quesadillas, gorditas y flautas preparadas a tu gusto.
+        </p>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- GALERÍA -->
+    <!-- ===================================== -->
+
+    <div class="galeria">
+
+        <article class="platillo">
+
+            <img
+                src="/img/quesadilla.jpg"
+                alt="Quesadillas"
+            >
+
+            <div class="platillo-info">
+
+                <h3>
+                    Quesadillas
+                </h3>
+
+                <p>
+                    Res, chicharrón, queso o mixta
+                </p>
+
+                <span>
+                    Desde $35
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="platillo">
+
+            <img
+                src="/img/gordita-carne.jpg"
+                alt="Gordita de carne"
+            >
+
+            <div class="platillo-info">
+
+                <h3>
+                    Gorditas
+                </h3>
+
+                <p>
+                    Carne, chicharrón, con queso o mixtas
+                </p>
+
+                <span>
+                    Desde $35
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="platillo">
+
+            <img
+                src="/img/gordita-chicharron.jpg"
+                alt="Gordita de chicharrón"
+            >
+
+            <div class="platillo-info">
+
+                <h3>
+                    A tu gusto
+                </h3>
+
+                <p>
+                    Elige tus ingredientes y preparación
+                </p>
+
+                <span>
+                    Personalízalas
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <article class="platillo">
+
+            <img
+                src="/img/flautas.jpg"
+                alt="Flautas"
+            >
+
+            <div class="platillo-info">
+
+                <h3>
+                    Flautas de res
+                </h3>
+
+                <p>
+                    Orden de 4 piezas
+                </p>
+
+                <span>
+                    $50
+                </span>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- BOTÓN PRINCIPAL -->
+
+    <button
+        type="button"
+        class="btn-pedido"
+        (click)="abrirModal()"
+    >
+        🌮 Realizar pedido
+    </button>
+
+
+    <!-- ===================================== -->
+    <!-- MODAL -->
+    <!-- ===================================== -->
+
+    <div
+        class="modal-fondo"
+        *ngIf="modalAbierto"
+    >
+
+        <div class="modal">
+
+            <button
+                type="button"
+                class="cerrar-modal"
+                (click)="cerrarModal()"
+            >
+                ✕
+            </button>
+
+
+            <header class="modal-titulo">
+
+                <h2>
+                    Realiza tu pedido
+                </h2>
+
+                <p>
+                    Elige cantidades y personaliza cada platillo.
+                </p>
+
+            </header>
+
+
+            <!-- ===================================== -->
+            <!-- CLIENTE -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <h3>
+                    👤 Datos del cliente
+                </h3>
+
+
+                <div class="campos-dos">
+
+                    <div class="campo">
+
+                        <label for="nombre">
+                            Nombre
+                        </label>
+
+                        <input
+                            id="nombre"
+                            type="text"
+                            placeholder="Escribe tu nombre"
+                            [(ngModel)]="nombreCliente"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="telefono">
+                            Teléfono
+                        </label>
+
+                        <input
+                            id="telefono"
+                            type="tel"
+                            placeholder="Ej. 6641234567"
+                            [(ngModel)]="telefonoCliente"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- QUESADILLAS -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <div class="encabezado-bloque">
+
+                    <div>
+
+                        <h3>
+                            🌮 Quesadillas
+                        </h3>
+
+                        <p>
+                            Base $35 · Mixta $45
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ng-container
+                    *ngFor="let producto of quesadillas"
+                >
+
+                    <div class="producto-pedido">
+
+                        <div class="info-producto">
+
+                            <span>
+                                {{ producto.nombre }}
+                            </span>
+
+                            <small>
+                                ${{ producto.precio }} c/u
+                            </small>
+
+                        </div>
+
+
+                        <div class="contador">
+
+                            <button
+                                type="button"
+                                (click)="disminuirVariante(producto)"
+                            >
+                                −
+                            </button>
+
+                            <span>
+                                {{ producto.cantidad }}
+                            </span>
+
+                            <button
+                                type="button"
+                                (click)="aumentarVariante(producto)"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONALIZACIÓN -->
+
+                    <div
+                        class="personalizacion"
+                        *ngIf="producto.cantidad > 0"
+                    >
+
+                        <h4>
+                            {{ producto.nombre }}
+                        </h4>
+
+
+                        <!-- TODAS IGUALES / INDIVIDUAL -->
+
+                        <div
+                            class="modo-personalizacion"
+                            *ngIf="producto.cantidad > 1"
+                        >
+
+                            <p>
+                                ¿Cómo deseas preparar las
+                                {{ producto.cantidad }} piezas?
+                            </p>
+
+
+                            <div class="opciones-modo">
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'modo-' + producto.id"
+                                        value="iguales"
+                                        [(ngModel)]="producto.modo"
+                                        (ngModelChange)="cambiarModo(producto)"
+                                    >
+
+                                    Todas iguales
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'modo-' + producto.id"
+                                        value="individual"
+                                        [(ngModel)]="producto.modo"
+                                        (ngModelChange)="cambiarModo(producto)"
+                                    >
+
+                                    Personalizar individualmente
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TODAS IGUALES -->
+
+                        <div
+                            *ngIf="
+                                producto.modo === 'iguales' ||
+                                producto.cantidad === 1
+                            "
+                        >
+
+                            <div class="subtitulo-personalizacion">
+
+                                <span>
+                                    Ingredientes
+                                </span>
+
+                                <small *ngIf="producto.cantidad > 1">
+                                    Aplicarán a las {{ producto.cantidad }} piezas
+                                </small>
+
+                            </div>
+
+
+                            <div class="ingredientes-grid">
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.lechuga
+                                        "
+                                    >
+
+                                    Lechuga
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.salsaTomate
+                                        "
+                                    >
+
+                                    Salsa de tomate
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.guacamole
+                                        "
+                                    >
+
+                                    Guacamole
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.crema
+                                        "
+                                    >
+
+                                    Crema
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.quesoSeco
+                                        "
+                                    >
+
+                                    Queso seco
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.salsa
+                                        "
+                                    >
+
+                                    Salsa
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="preparacion-producto">
+
+                                <p>
+                                    ¿Cómo deseas los ingredientes?
+                                </p>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'prep-general-' + producto.id"
+                                        value="preparado"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral.preparacion
+                                        "
+                                    >
+
+                                    En el platillo
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'prep-general-aparte-' + producto.id"
+                                        value="aparte"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral.preparacion
+                                        "
+                                    >
+
+                                    Todo aparte
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label>
+                                    Indicaciones
+                                </label>
+
+                                <textarea
+                                    rows="2"
+                                    placeholder="Ej. Sin crema, poca salsa..."
+                                    [(ngModel)]="
+                                        producto.personalizacionGeneral.comentario
+                                    "
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INDIVIDUAL -->
+
+                        <div
+                            class="individuales"
+                            *ngIf="
+                                producto.modo === 'individual' &&
+                                producto.cantidad > 1
+                            "
+                        >
+
+                            <article
+                                class="pieza"
+                                *ngFor="
+                                    let personalizacion
+                                    of producto.personalizaciones;
+                                    let i = index
+                                "
+                            >
+
+                                <h5>
+                                    {{ producto.nombre }}
+                                    #{{ i + 1 }}
+                                </h5>
+
+
+                                <div class="ingredientes-grid">
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.lechuga
+                                            "
+                                        >
+
+                                        Lechuga
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.salsaTomate
+                                            "
+                                        >
+
+                                        Salsa de tomate
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.guacamole
+                                            "
+                                        >
+
+                                        Guacamole
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.crema
+                                            "
+                                        >
+
+                                        Crema
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.quesoSeco
+                                            "
+                                        >
+
+                                        Queso seco
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.salsa
+                                            "
+                                        >
+
+                                        Salsa
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="preparacion-producto">
+
+                                    <label>
+
+                                        <input
+                                            type="radio"
+                                            [name]="
+                                                'prep-' +
+                                                producto.id +
+                                                '-' + i
+                                            "
+                                            value="preparado"
+                                            [(ngModel)]="
+                                                personalizacion.preparacion
+                                            "
+                                        >
+
+                                        En el platillo
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="radio"
+                                            [name]="
+                                                'prep-aparte-' +
+                                                producto.id +
+                                                '-' + i
+                                            "
+                                            value="aparte"
+                                            [(ngModel)]="
+                                                personalizacion.preparacion
+                                            "
+                                        >
+
+                                        Todo aparte
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="campo">
+
+                                    <textarea
+                                        rows="2"
+                                        placeholder="Indicaciones para esta pieza..."
+                                        [(ngModel)]="
+                                            personalizacion.comentario
+                                        "
+                                    ></textarea>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </ng-container>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- GORDITAS -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <div class="encabezado-bloque">
+
+                    <div>
+
+                        <h3>
+                            🫓 Gorditas
+                        </h3>
+
+                        <p>
+                            Base $35 · Con queso o mixta +$10
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ng-container
+                    *ngFor="let producto of gorditas"
+                >
+
+                    <div class="producto-pedido">
+
+                        <div class="info-producto">
+
+                            <span>
+                                {{ producto.nombre }}
+                            </span>
+
+                            <small>
+                                ${{ producto.precio }} c/u
+                            </small>
+
+                        </div>
+
+
+                        <div class="contador">
+
+                            <button
+                                type="button"
+                                (click)="disminuirVariante(producto)"
+                            >
+                                −
+                            </button>
+
+                            <span>
+                                {{ producto.cantidad }}
+                            </span>
+
+                            <button
+                                type="button"
+                                (click)="aumentarVariante(producto)"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="personalizacion"
+                        *ngIf="producto.cantidad > 0"
+                    >
+
+                        <h4>
+                            {{ producto.nombre }}
+                        </h4>
+
+
+                        <div
+                            class="modo-personalizacion"
+                            *ngIf="producto.cantidad > 1"
+                        >
+
+                            <p>
+                                ¿Cómo deseas preparar las
+                                {{ producto.cantidad }} piezas?
+                            </p>
+
+
+                            <div class="opciones-modo">
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'modo-' + producto.id"
+                                        value="iguales"
+                                        [(ngModel)]="producto.modo"
+                                        (ngModelChange)="cambiarModo(producto)"
+                                    >
+
+                                    Todas iguales
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'modo-' + producto.id"
+                                        value="individual"
+                                        [(ngModel)]="producto.modo"
+                                        (ngModelChange)="cambiarModo(producto)"
+                                    >
+
+                                    Personalizar individualmente
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TODAS IGUALES -->
+
+                        <div
+                            *ngIf="
+                                producto.modo === 'iguales' ||
+                                producto.cantidad === 1
+                            "
+                        >
+
+                            <div class="subtitulo-personalizacion">
+
+                                <span>
+                                    Ingredientes
+                                </span>
+
+                                <small *ngIf="producto.cantidad > 1">
+                                    Aplicarán a las {{ producto.cantidad }} piezas
+                                </small>
+
+                            </div>
+
+
+                            <div class="ingredientes-grid">
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.lechuga
+                                        "
+                                    >
+
+                                    Lechuga
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.salsaTomate
+                                        "
+                                    >
+
+                                    Salsa de tomate
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.guacamole
+                                        "
+                                    >
+
+                                    Guacamole
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.crema
+                                        "
+                                    >
+
+                                    Crema
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.quesoSeco
+                                        "
+                                    >
+
+                                    Queso seco
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral
+                                                .ingredientes.salsa
+                                        "
+                                    >
+
+                                    Salsa
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="preparacion-producto">
+
+                                <p>
+                                    ¿Cómo deseas los ingredientes?
+                                </p>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'prep-general-' + producto.id"
+                                        value="preparado"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral.preparacion
+                                        "
+                                    >
+
+                                    En el platillo
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'prep-general-aparte-' + producto.id"
+                                        value="aparte"
+                                        [(ngModel)]="
+                                            producto.personalizacionGeneral.preparacion
+                                        "
+                                    >
+
+                                    Todo aparte
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label>
+                                    Indicaciones
+                                </label>
+
+                                <textarea
+                                    rows="2"
+                                    placeholder="Ej. Sin crema..."
+                                    [(ngModel)]="
+                                        producto.personalizacionGeneral.comentario
+                                    "
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INDIVIDUAL -->
+
+                        <div
+                            class="individuales"
+                            *ngIf="
+                                producto.modo === 'individual' &&
+                                producto.cantidad > 1
+                            "
+                        >
+
+                            <article
+                                class="pieza"
+                                *ngFor="
+                                    let personalizacion
+                                    of producto.personalizaciones;
+                                    let i = index
+                                "
+                            >
+
+                                <h5>
+                                    {{ producto.nombre }}
+                                    #{{ i + 1 }}
+                                </h5>
+
+
+                                <div class="ingredientes-grid">
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.lechuga
+                                            "
+                                        >
+
+                                        Lechuga
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.salsaTomate
+                                            "
+                                        >
+
+                                        Salsa de tomate
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.guacamole
+                                            "
+                                        >
+
+                                        Guacamole
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.crema
+                                            "
+                                        >
+
+                                        Crema
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.quesoSeco
+                                            "
+                                        >
+
+                                        Queso seco
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="checkbox"
+                                            [(ngModel)]="
+                                                personalizacion
+                                                    .ingredientes.salsa
+                                            "
+                                        >
+
+                                        Salsa
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="preparacion-producto">
+
+                                    <label>
+
+                                        <input
+                                            type="radio"
+                                            [name]="
+                                                'prep-' +
+                                                producto.id +
+                                                '-' + i
+                                            "
+                                            value="preparado"
+                                            [(ngModel)]="
+                                                personalizacion.preparacion
+                                            "
+                                        >
+
+                                        En el platillo
+
+                                    </label>
+
+
+                                    <label>
+
+                                        <input
+                                            type="radio"
+                                            [name]="
+                                                'prep-aparte-' +
+                                                producto.id +
+                                                '-' + i
+                                            "
+                                            value="aparte"
+                                            [(ngModel)]="
+                                                personalizacion.preparacion
+                                            "
+                                        >
+
+                                        Todo aparte
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="campo">
+
+                                    <textarea
+                                        rows="2"
+                                        placeholder="Indicaciones para esta pieza..."
+                                        [(ngModel)]="
+                                            personalizacion.comentario
+                                        "
+                                    ></textarea>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                </ng-container>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- FLAUTAS -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <div class="encabezado-bloque">
+
+                    <div>
+
+                        <h3>
+                            🌯 Flautas de res
+                        </h3>
+
+                        <p>
+                            Orden de 4 piezas · Extras $15 c/u
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="producto-pedido">
+
+                    <div class="info-producto">
+
+                        <span>
+                            Orden de flautas
+                        </span>
+
+                        <small>
+                            4 piezas · ${{ precioOrdenFlautas }}
+                        </small>
+
+                    </div>
+
+
+                    <div class="contador">
+
+                        <button
+                            type="button"
+                            (click)="disminuirFlautas()"
+                        >
+                            −
+                        </button>
+
+                        <span>
+                            {{ ordenesFlautas }}
+                        </span>
+
+                        <button
+                            type="button"
+                            (click)="aumentarFlautas()"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="producto-pedido"
+                    *ngIf="ordenesFlautas > 0"
+                >
+
+                    <div class="info-producto">
+
+                        <span>
+                            Flautas extra
+                        </span>
+
+                        <small>
+                            ${{ precioFlautaExtra }} c/u
+                        </small>
+
+                    </div>
+
+
+                    <div class="contador">
+
+                        <button
+                            type="button"
+                            (click)="disminuirFlautaExtra()"
+                        >
+                            −
+                        </button>
+
+                        <span>
+                            {{ flautasExtra }}
+                        </span>
+
+                        <button
+                            type="button"
+                            (click)="aumentarFlautaExtra()"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERSONALIZAR FLAUTAS -->
+
+                <div
+                    class="personalizacion"
+                    *ngIf="ordenesFlautas > 0"
+                >
+
+                    <div
+                        class="modo-personalizacion"
+                        *ngIf="ordenesFlautas > 1"
+                    >
+
+                        <p>
+                            ¿Las órdenes llevarán lo mismo?
+                        </p>
+
+
+                        <div class="opciones-modo">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="modoFlautas"
+                                    value="iguales"
+                                    [(ngModel)]="modoFlautas"
+                                >
+
+                                Todas iguales
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="modoFlautas"
+                                    value="individual"
+                                    [(ngModel)]="modoFlautas"
+                                >
+
+                                Personalizar por orden
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLAUTAS IGUALES -->
+
+                    <div
+                        *ngIf="
+                            modoFlautas === 'iguales' ||
+                            ordenesFlautas === 1
+                        "
+                    >
+
+                        <h4>
+                            Ingredientes
+                        </h4>
+
+
+                        <div class="ingredientes-grid">
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.lechuga
+                                    "
+                                >
+
+                                Lechuga
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.salsaTomate
+                                    "
+                                >
+
+                                Salsa de tomate
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.guacamole
+                                    "
+                                >
+
+                                Guacamole
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.crema
+                                    "
+                                >
+
+                                Crema
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.quesoSeco
+                                    "
+                                >
+
+                                Queso seco
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="checkbox"
+                                    [(ngModel)]="
+                                        personalizacionFlautas
+                                            .ingredientes.salsa
+                                    "
+                                >
+
+                                Salsa
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="preparacion-producto">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="preparacionFlautas"
+                                    value="preparado"
+                                    [(ngModel)]="
+                                        personalizacionFlautas.preparacion
+                                    "
+                                >
+
+                                En las flautas
+
+                            </label>
+
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="preparacionFlautasAparte"
+                                    value="aparte"
+                                    [(ngModel)]="
+                                        personalizacionFlautas.preparacion
+                                    "
+                                >
+
+                                Todo aparte
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="campo">
+
+                            <textarea
+                                rows="2"
+                                placeholder="Indicaciones para las flautas..."
+                                [(ngModel)]="
+                                    personalizacionFlautas.comentario
+                                "
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FLAUTAS INDIVIDUALES -->
+
+                    <div
+                        class="individuales"
+                        *ngIf="
+                            modoFlautas === 'individual' &&
+                            ordenesFlautas > 1
+                        "
+                    >
+
+                        <article
+                            class="pieza"
+                            *ngFor="
+                                let personalizacion
+                                of personalizacionesFlautas;
+                                let i = index
+                            "
+                        >
+
+                            <h5>
+                                Orden de flautas #{{ i + 1 }}
+                            </h5>
+
+
+                            <div class="ingredientes-grid">
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.lechuga
+                                        "
+                                    >
+
+                                    Lechuga
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.salsaTomate
+                                        "
+                                    >
+
+                                    Salsa de tomate
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.guacamole
+                                        "
+                                    >
+
+                                    Guacamole
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.crema
+                                        "
+                                    >
+
+                                    Crema
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.quesoSeco
+                                        "
+                                    >
+
+                                    Queso seco
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        [(ngModel)]="
+                                            personalizacion
+                                                .ingredientes.salsa
+                                        "
+                                    >
+
+                                    Salsa
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="preparacion-producto">
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'flautas-' + i"
+                                        value="preparado"
+                                        [(ngModel)]="
+                                            personalizacion.preparacion
+                                        "
+                                    >
+
+                                    Preparadas
+
+                                </label>
+
+
+                                <label>
+
+                                    <input
+                                        type="radio"
+                                        [name]="'flautas-aparte-' + i"
+                                        value="aparte"
+                                        [(ngModel)]="
+                                            personalizacion.preparacion
+                                        "
+                                    >
+
+                                    Todo aparte
+
+                                </label>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <textarea
+                                    rows="2"
+                                    placeholder="Indicaciones..."
+                                    [(ngModel)]="
+                                        personalizacion.comentario
+                                    "
+                                ></textarea>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- INDICACIONES GENERALES -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <h3>
+                    📝 Indicaciones generales
+                </h3>
+
+                <div class="campo">
+
+                    <textarea
+                        rows="3"
+                        placeholder="Ej. Tocar al llegar, bien doradas..."
+                        [(ngModel)]="comentarios"
+                    ></textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- ENTREGA -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <h3>
+                    🚚 Forma de entrega
+                </h3>
+
+
+                <div class="opciones-entrega">
+
+                    <label class="tarjeta-opcion">
+
+                        <input
+                            type="radio"
+                            name="tipoEntrega"
+                            value="recoger"
+                            [(ngModel)]="tipoEntrega"
+                        >
+
+                        <div>
+
+                            <strong>
+                                🛍️ Recoger
+                            </strong>
+
+                            <small>
+                                Pasar por el pedido
+                            </small>
+
+                        </div>
+
+                    </label>
+
+
+                    <label class="tarjeta-opcion">
+
+                        <input
+                            type="radio"
+                            name="tipoEntrega"
+                            value="domicilio"
+                            [(ngModel)]="tipoEntrega"
+                        >
+
+                        <div>
+
+                            <strong>
+                                🛵 Entrega
+                            </strong>
+
+                            <small>
+                                Punto autorizado
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+
+                <!-- RECOGER -->
+
+                <div
+                    class="campo"
+                    *ngIf="tipoEntrega === 'recoger'"
+                >
+
+                    <label for="tiempoRecoger">
+
+                        ¿En cuánto tiempo pasarás?
+
+                    </label>
+
+
+                    <select
+                        id="tiempoRecoger"
+                        [(ngModel)]="tiempoRecoger"
+                    >
+
+                        <option value="">
+                            Selecciona un tiempo
+                        </option>
+
+                        <option
+                            *ngFor="
+                                let tiempo
+                                of opcionesTiempoRecoger
+                            "
+                            [value]="tiempo"
+                        >
+                            {{ tiempo }}
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ENTREGA -->
+
+                <div
+                    *ngIf="tipoEntrega === 'domicilio'"
+                >
+
+                    <div class="campo">
+
+                        <label for="lugarEntrega">
+                            Punto de entrega
+                        </label>
+
+
+                        <select
+                            id="lugarEntrega"
+                            [(ngModel)]="lugarEntrega"
+                        >
+
+                            <option value="">
+                                Selecciona un lugar
+                            </option>
+
+
+                            <optgroup label="Fábricas">
+
+                                <option
+                                    *ngFor="
+                                        let lugar
+                                        of fabricasEntrega
+                                    "
+                                    [value]="lugar"
+                                >
+                                    {{ lugar }}
+                                </option>
+
+                            </optgroup>
+
+
+                            <optgroup label="Otros lugares">
+
+                                <option
+                                    *ngFor="
+                                        let lugar
+                                        of otrosLugaresEntrega
+                                    "
+                                    [value]="lugar"
+                                >
+                                    {{ lugar }}
+                                </option>
+
+                            </optgroup>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="tiempoEntrega">
+
+                            Tiempo estimado
+
+                        </label>
+
+
+                        <select
+                            id="tiempoEntrega"
+                            [(ngModel)]="tiempoEntrega"
+                        >
+
+                            <option value="">
+                                Selecciona un tiempo
+                            </option>
+
+                            <option
+                                *ngFor="
+                                    let tiempo
+                                    of opcionesTiempoEntrega
+                                "
+                                [value]="tiempo"
+                            >
+                                {{ tiempo }}
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="referencias">
+
+                            Referencia / punto de encuentro
+
+                        </label>
+
+
+                        <textarea
+                            id="referencias"
+                            rows="3"
+                            placeholder="Ej. Entrada principal, puerta de empleados..."
+                            [(ngModel)]="referencias"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="aviso-entrega">
+
+                        📍 Solo realizamos entregas en los puntos mostrados.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- PAGO -->
+            <!-- ===================================== -->
+
+            <section class="bloque">
+
+                <h3>
+                    💵 Pago
+                </h3>
+
+
+                <div class="pago-efectivo">
+
+                    <span>
+                        💵
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            Pago en efectivo
+                        </strong>
+
+                        <small>
+                            Indícanos con cuánto pagarás
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="pagaCon">
+
+                        ¿Con cuánto pagarás?
+
+                    </label>
+
+
+                    <input
+                        id="pagaCon"
+                        type="number"
+                        min="0"
+                        placeholder="Ej. 500"
+                        [(ngModel)]="pagaCon"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- RESUMEN -->
+            <!-- ===================================== -->
+
+            <section class="bloque resumen">
+
+                <h3>
+                    🧾 Resumen
+                </h3>
+
+
+                <!-- QUESADILLAS -->
+
+                <ng-container
+                    *ngFor="let producto of quesadillas"
+                >
+
+                    <div
+                        class="resumen-linea"
+                        *ngIf="producto.cantidad > 0"
+                    >
+
+                        <span>
+
+                            {{ producto.cantidad }}
+                            x Quesadilla {{ producto.nombre }}
+
+                        </span>
+
+                        <strong>
+
+                            ${{
+                                producto.cantidad *
+                                producto.precio
+                            }}
+
+                        </strong>
+
+                    </div>
+
+                </ng-container>
+
+
+                <!-- GORDITAS -->
+
+                <ng-container
+                    *ngFor="let producto of gorditas"
+                >
+
+                    <div
+                        class="resumen-linea"
+                        *ngIf="producto.cantidad > 0"
+                    >
+
+                        <span>
+
+                            {{ producto.cantidad }}
+                            x Gordita {{ producto.nombre }}
+
+                        </span>
+
+                        <strong>
+
+                            ${{
+                                producto.cantidad *
+                                producto.precio
+                            }}
+
+                        </strong>
+
+                    </div>
+
+                </ng-container>
+
+
+                <!-- FLAUTAS -->
+
+                <div
+                    class="resumen-linea"
+                    *ngIf="ordenesFlautas > 0"
+                >
+
+                    <span>
+
+                        {{ ordenesFlautas }}
+                        x Orden de flautas
+
+                    </span>
+
+                    <strong>
+
+                        ${{
+                            ordenesFlautas *
+                            precioOrdenFlautas
+                        }}
+
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="resumen-linea"
+                    *ngIf="flautasExtra > 0"
+                >
+
+                    <span>
+
+                        {{ flautasExtra }}
+                        x Flauta extra
+
+                    </span>
+
+                    <strong>
+
+                        ${{
+                            flautasExtra *
+                            precioFlautaExtra
+                        }}
+
+                    </strong>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div class="total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        ${{ calcularTotal() }}
+                    </strong>
+
+                </div>
+
+
+                <!-- CAMBIO -->
+
+                <div
+                    class="cambio"
+                    *ngIf="
+                        pagaCon !== null &&
+                        pagaCon >= calcularTotal()
+                    "
+                >
+
+                    <span>
+                        Cambio
+                    </span>
+
+                    <strong>
+                        ${{ calcularCambio() }}
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================== -->
+            <!-- WHATSAPP -->
+            <!-- ===================================== -->
+
+            <button
+                type="button"
+                class="btn-confirmar"
+                (click)="enviarPedido()"
+            >
+
+                📲 Confirmar pedido por WhatsApp
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
